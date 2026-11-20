@@ -285,6 +285,20 @@ Every single setting on this LAN (em1) Network Mode Setup screen is already conf
 <img width="1241" height="783" alt="image" src="https://github.com/user-attachments/assets/a3f6ba7a-deb4-45e1-a69d-04603cff226e" />
 <img width="719" height="412" alt="image" src="https://github.com/user-attachments/assets/a6347481-358b-45ea-bc88-8553beca7a28" />
 
-Click Force Unmount
+* Click Force Unmount
+
 ---
 	
+## Configuration
+
+Now, the server is powered on with the new system. 
+
+<img width="677" height="401" alt="image" src="https://github.com/user-attachments/assets/fc82ea3f-4e21-4b86-98ce-7e0f9b9988ff" />
+
+Look at your screen:
+
+• WAN (wan) -> em0 -> v4/DHCP4: 10.0.2.15/24 (Connected to VirtualBox NAT for internet)
+
+• LAN (lan) -> em1 -> v4: 192.168.1.1/24 (Connected to SOC_LAN as your isolated gateway)
+
+Lets leave my pfSense VM running minimized in the background—it is now acting as the live router and firewall for your SOC lab!
