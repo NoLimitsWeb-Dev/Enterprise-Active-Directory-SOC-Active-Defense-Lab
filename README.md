@@ -1,4 +1,4 @@
-<img width="937" height="574" alt="image" src="https://github.com/user-attachments/assets/b9d4500d-4bdf-4055-931c-de06c643bcb3" /># Enterprise-SOC-Home-Lab
+# Enterprise-SOC-Home-Lab
 
 ## This project documents the architecture, deployment, and testing of a simulated enterprise Security Operations Center (SOC) home lab. Designed to replicate a small corporate Windows network, this environment demonstrates how to segment network traffic, collect deep endpoint telemetry, and automate threat mitigation against common cyberattacks.
 
@@ -363,7 +363,7 @@ Now lets go back to my main VirtualBox Manager window and create your Domain Con
 
 2. Start AD-DC: Click the green Start arrow at the top of VirtualBox.
 
-3. During Windows Setup:
+* During Windows Setup:
 
 	• Press any key quickly if "Press any key to boot from CD or DVD..." appears.
 
@@ -395,13 +395,13 @@ Now lets go back to my main VirtualBox Manager window and create your Domain Con
 7. Set Administrator Password: After it installs and reboots (~5–10 minutes), it will ask you to create a strong password for the Administrator account (e.g., P@ssw0rd123!—save it somewhere handy, as you will need it when joining your workstation to the domain!).
 <img width="831" height="353" alt="image" src="https://github.com/user-attachments/assets/27362d82-58ba-4435-9083-2df4dba5ba9f" />
 
-10. Send Ctrl+Alt+Del: On the lock screen, click Input > Keyboard > Insert Ctrl-Alt-Del in the top VirtualBox menu bar (or press Right Ctrl + Delete on your keyboard).
+8. Send Ctrl+Alt+Del: On the lock screen, click Input > Keyboard > Insert Ctrl-Alt-Del in the top VirtualBox menu bar (or press Right Ctrl + Delete on your keyboard).
 
-11. Sign In: Type your new password and press Enter.
+9. Sign In: Type your new password and press Enter.
 
 <img width="1019" height="873" alt="image" src="https://github.com/user-attachments/assets/9b800fb3-de13-43d3-ac1c-b4945e093255" />
 
-12. (Optional but super helpful): Once the desktop loads, install VirtualBox Guest Additions so your screen resizes smoothly and you can copy-paste commands:
+10. (Optional but super helpful): Once the desktop loads, install VirtualBox Guest Additions so your screen resizes smoothly and you can copy-paste commands:
 	
 	• Click Devices > Insert Guest Additions CD image... in the top VirtualBox menu bar.
 
@@ -411,4 +411,43 @@ Now lets go back to my main VirtualBox Manager window and create your Domain Con
 
 • Open File Explorer inside Windows Server, click This PC, open the CD Drive (D:) VirtualBox Guest Additions, double-click VBoxWindowsAdditions.exe, click Next > Next > Install, and reboot when prompted.
 
+---
+
+### Sequence to Finish & Start Active Directory Setup
+
+1. Set Your Static IP (192.168.1.10):
+
+	• Press Win + R, type ncpa.cpl, and press Enter.
+	
+	• Right-click Ethernet > Properties > double-click Internet Protocol Version 4 (TCP/IPv4).
+	
+	• Select Use the following IP address and enter:
+	
+	• IP address: 192.168.1.10
+
+	• Subnet mask: 255.255.255.0
+	
+	• Default gateway: 192.168.1.1
+		
+	• Preferred DNS server: 127.0.0.1
+	
+	• Click OK > OK.
+
+<img width="1012" height="872" alt="image" src="https://github.com/user-attachments/assets/e6e54f49-79cc-4241-a3c6-50e0db6f5349" />
+
+---
+
+### Step 1: Install the Active Directory Domain Services (AD DS) Role
+
+1. Open Server Manager (it usually opens automatically, or click the Start button and click Server Manager).
+
+2. Click Add roles and features in the middle of the dashboard (or click Manage at the top right > Add Roles and Features).
+
+3. Click Next three times (skipping Before you begin, Installation Type, and Server Selection—verify your server shows 192.168.1.10 on the Server Selection screen).
+
+4. On the Server Roles screen, check the box next to Active Directory Domain Services.
+
+5. A popup will ask to add required management tools—click Add Features, then click Next.
+
+6. Click Next on Features, click Next on AD DS, and click Install.
 
