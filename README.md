@@ -163,7 +163,7 @@ Switch to Expert Mode to Add Adapter 2
 	
 	• Click the Adapter 2 tab, check Enable Network Adapter, set Attached to: to Intel PRO/1000 MT Desktop, and type SOC_LAN into the Name box.
 
-<img width="964" height="652" alt="image" src="https://github.com/user-attachments/assets/9e607728-6fce-426b-a069-256fb2671fbc" />
+<img width="963" height="634" alt="image" src="https://github.com/user-attachments/assets/3da1fe00-b909-4c2b-80e8-4453d81d46a7" />
 
 ### Clear the Display Warning
 
@@ -174,3 +174,117 @@ Switch to Expert Mode to Add Adapter 2
 • Notice that the yellow "Invalid settings detected" warning at the bottom will immediately disappear.
 
 <img width="963" height="644" alt="image" src="https://github.com/user-attachments/assets/00a693ce-b8d9-428c-91c0-72b8555a6ac4" />
+
+---
+
+### Boot pfSense
+
+• Click the green Start arrow on the main VirtualBox window to launch your pfSense installer!
+
+<img width="954" height="954" alt="image" src="https://github.com/user-attachments/assets/5bbb36d0-7cc4-4439-85bb-798c9022c519" />
+
+1. Boot Menu: A pfSense boot screen will count down from 3 seconds (or press Enter to boot immediately).
+
+2. Copyright Screen: Press Enter to accept the Netgate copyright/trademark notice.
+
+<img width="971" height="809" alt="image" src="https://github.com/user-attachments/assets/fba954a0-d84a-4f00-86e5-2ab08f75d6ab" />
+
+3. Install Wizard: Follow the text prompts using the arrow keys and Enter (note: your mouse won't work inside the text installer—use Arrow keys, Tab, Spacebar to select options, and Enter to confirm):
+
+<img width="967" height="778" alt="image" src="https://github.com/user-attachments/assets/c75aade7-540c-4027-8acc-4f7715a4fea3" />
+
+<img width="716" height="427" alt="image" src="https://github.com/user-attachments/assets/0f9c08b3-a81b-437f-a90e-36a22b787f5a" />
+
+---
+
+<img width="706" height="410" alt="image" src="https://github.com/user-attachments/assets/c7e4fc13-cdf3-47e6-aecf-863c9698e3df" />
+
+### Exact Keystrokes Right Now
+
+1. Click inside the blue window (if needed) and press the Down Arrow key once so em1 (em1 08:00:27:90:da:33 (active)) is highlighted in blue.
+
+2. Press Enter to confirm [ OK ].
+
+3. On the LAN IP Setup screen that follows: Keep the default LAN IP settings (usually 192.168.1.1 with a /24 subnet mask and DHCP server enabled) and press Enter on >>> Continue.
+
+---
+
+<img width="721" height="402" alt="image" src="https://github.com/user-attachments/assets/a8cecae9-4f46-40ea-a4bc-00192b1f1943" />
+
+Press Enter right now on >>> Continue!
+
+Every single setting on this LAN (em1) Network Mode Setup screen is already configured properly for your SOC lab:
+
+• IP Address: 192.168.1.1/24 (your pfSense firewall gateway IP)
+
+• DHCPD Enabled: true (automatically assigns IP addresses to your Windows Workstation later)
+
+• DHCP Range: 192.168.1.100 – 192.168.1.199 (leaving .2 through .99 wide open for static IPs like 192.168.1.10 for your Active Directory Domain Controller!)
+
+---
+
+<img width="707" height="403" alt="image" src="https://github.com/user-attachments/assets/94543f27-ea13-4523-a778-de940de614f8" />
+
+1. Left-click once inside the gray box so VirtualBox captures your keyboard.
+2. Press Enter (since [ Continue ] is already highlighted in blue at the bottom left).
+3. Wait a few seconds as the installer initializes the network connection and reaches out to Netgate's servers to fetch the software packages.
+
+---
+
+<img width="715" height="396" alt="image" src="https://github.com/user-attachments/assets/298e2ea2-814e-4641-8fe6-4a36c306f686" />
+
+1. Left-click once inside the gray box so VirtualBox captures your keyboard.
+2. Press Enter to select [ Install CE ].
+3. On the next screen (Disk / Partitioning Setup):
+	
+	• Choose Auto (ZFS) (or default recommended partitioning) and press Enter.
+	
+	• When shown your 20 GB virtual hard drive (ada0), press Spacebar to select it (an asterisk * will appear next to ada0), then press Enter.
+	
+	• Confirm YES when it warns that the virtual disk will be erased, and let it download and install pfSense CE.
+
+---
+
+<img width="709" height="400" alt="image" src="https://github.com/user-attachments/assets/586158df-bbe9-4df6-bfe9-815230204ee2" />
+
+1. Left-click once inside the gray box so VirtualBox captures your keyboard.
+
+2. Press Enter to confirm [ OK ].
+
+---
+
+<img width="720" height="405" alt="image" src="https://github.com/user-attachments/assets/1cacfdd2-2af9-43b2-b05c-4324040b1909" />
+
+3. On the next screen (Disk Selection):
+
+	• You will see your virtual hard drive (ada0).
+	
+	• Press Spacebar so an asterisk * appears next to ada0, then press Enter.
+
+---
+
+4. Final Warning: Select YES to erase the virtual disk and start the installation.
+
+<img width="712" height="380" alt="image" src="https://github.com/user-attachments/assets/0061f483-df6c-4541-bad5-fe2f6d48e674" />
+
+---
+
+1. Left-click once inside the gray box so VirtualBox captures your keyboard.
+
+2. Press Enter to confirm [ OK ] and begin downloading and installing pfSense CE 2.9.2.
+
+<img width="718" height="397" alt="image" src="https://github.com/user-attachments/assets/27796f4f-0990-4767-922a-c0a2723d4663" />
+
+3. Wait for Installation to Complete: You will see package download and extraction progress bars for a couple of minutes.
+
+<img width="686" height="373" alt="image" src="https://github.com/user-attachments/assets/5c155641-d370-4284-9594-f8d25828b486" />
+
+4. Before Rebooting: When the installation finishes and displays the [ Reboot ] screen, go to the top VirtualBox menu bar and click Devices > Optical Drives > Remove disk from virtual drive (so it boots from your new virtual hard drive instead of restarting the installer), then press Enter to reboot.
+
+<img width="708" height="396" alt="image" src="https://github.com/user-attachments/assets/cf471fc4-f187-4336-b264-7fe26d47acb1" />
+<img width="1241" height="783" alt="image" src="https://github.com/user-attachments/assets/a3f6ba7a-deb4-45e1-a69d-04603cff226e" />
+<img width="719" height="412" alt="image" src="https://github.com/user-attachments/assets/a6347481-358b-45ea-bc88-8553beca7a28" />
+
+Click Force Unmount
+---
+	
