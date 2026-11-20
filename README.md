@@ -1,4 +1,4 @@
-# Enterprise-SOC-Home-Lab
+<img width="937" height="574" alt="image" src="https://github.com/user-attachments/assets/b9d4500d-4bdf-4055-931c-de06c643bcb3" /># Enterprise-SOC-Home-Lab
 
 ## This project documents the architecture, deployment, and testing of a simulated enterprise Security Operations Center (SOC) home lab. Designed to replicate a small corporate Windows network, this environment demonstrates how to segment network traffic, collect deep endpoint telemetry, and automate threat mitigation against common cyberattacks.
 
@@ -59,7 +59,12 @@ Before opening VirtualBox, create a new folder on your computer named SOC_Lab_IS
 
 <img width="1889" height="796" alt="image" src="https://github.com/user-attachments/assets/218a92ac-b325-40bf-996b-56fd4baea334" />
 
-### Step 2: Install VirtualBox
+---
+
+## Phase 1:
+---
+
+### Install VirtualBox
 
 1. Run the VirtualBox installer you downloaded and click Next through the default options until it finishes.
 
@@ -302,3 +307,108 @@ Look at your screen:
 • LAN (lan) -> em1 -> v4: 192.168.1.1/24 (Connected to SOC_LAN as your isolated gateway)
 
 Lets leave my pfSense VM running minimized in the background—it is now acting as the live router and firewall for your SOC lab!
+
+---
+
+## Phase 2:
+---
+
+### Step 1: Create & Install Windows Server (Active Directory Domain Controller)
+
+Now lets go back to my main VirtualBox Manager window and create your Domain Controller VM:
+
+1. Click New (blue icon at the top):
+
+	• Name: AD-DC
+	
+	• ISO Image: Click the dropdown > Other... > select SERVER_EVAL_x64FRE_en-us.iso from your SOC_Lab_ISOs folder.
+
+	<img width="937" height="574" alt="image" src="https://github.com/user-attachments/assets/e21b7281-244b-4033-9ac5-6d9321cfa81e" />
+	<img width="1201" height="680" alt="image" src="https://github.com/user-attachments/assets/0a94d8f2-6df6-4f8b-8b86-c297d5389e3c" />
+	<img width="1200" height="693" alt="image" src="https://github.com/user-attachments/assets/e49de47f-6d0a-4da9-9656-417de4f19c57" />
+
+	• Important: Check the box for Skip Unattended Installation (so VirtualBox lets you pick the full Desktop Experience GUI instead of the command-line-only Server Core!).
+	
+	• Click Next.
+
+2. Click > Specify virtual hardware to expand it:
+
+	• Set Base Memory to 4096 MB.
+	
+	• Set Processors to 2.
+
+3. Click > Specify virtual hard disk to expand it:
+
+	• Set Disk Size to 50.00 GB.
+
+<img width="1197" height="685" alt="image" src="https://github.com/user-attachments/assets/ac70d8bb-8273-471b-bd6d-e5e08fe9094b" />
+
+4. Click Finish at the bottom right.
+
+---
+
+### Step 2:
+
+1. Switch Network to SOC_LAN:
+
+	• Back on the main VirtualBox window, make sure AD-DC is highlighted on the left and click Settings (yellow gear icon) > Network.
+	
+	• On Adapter 1, change Attached to: from NAT to Internal Network.
+	
+	• Select SOC_LAN from the Name dropdown so it connects directly behind your pfSense firewall.
+
+	<img width="969" height="642" alt="image" src="https://github.com/user-attachments/assets/e5a9dcf1-9b7e-4588-808c-0a931c59e268" />
+
+	• Click OK to save.
+
+2. Start AD-DC: Click the green Start arrow at the top of VirtualBox.
+
+3. During Windows Setup:
+
+	• Press any key quickly if "Press any key to boot from CD or DVD..." appears.
+
+	<img width="1020" height="862" alt="image" src="https://github.com/user-attachments/assets/b69b33e1-ff7c-4159-8a8c-d06399e147e8" />
+	
+	• Click Next > Install now.
+
+	<img width="619" height="453" alt="image" src="https://github.com/user-attachments/assets/74e202e3-b3ce-4d06-ab34-37eda240f12c" />
+
+3. Select Operating System (Crucial Step):
+<img width="629" height="481" alt="image" src="https://github.com/user-attachments/assets/53e1983d-0da6-45be-846c-663ebc9c1778" />
+
+	• Highlight Windows Server 2022 Standard Evaluation (Desktop Experience) (the second option on the list) and click Next.
+	
+	• (Make sure you pick the one with (Desktop Experience) in parentheses so you get the full graphical desktop!).
+
+4. Accept License Terms: Check I accept the Microsoft Software License Terms and click Next.
+
+<img width="636" height="481" alt="image" src="https://github.com/user-attachments/assets/0a7fd8a3-73c9-45ad-9e18-f0e94b5206f2" />
+
+5. Installation Type: Click Custom: Install Microsoft Server Operating System only (advanced) (the bottom option).
+
+<img width="632" height="468" alt="image" src="https://github.com/user-attachments/assets/bb2c3bee-4c39-46a7-b9bf-177270eb264d" />
+
+6. Select Drive: Your 50.0 GB unallocated drive is already highlighted—simply click Next to begin copying files.
+
+<img width="634" height="482" alt="image" src="https://github.com/user-attachments/assets/962545c0-f0b6-415c-beff-4d5e870dab64" />
+
+7. Set Administrator Password: After it installs and reboots (~5–10 minutes), it will ask you to create a strong password for the Administrator account (e.g., P@ssw0rd123!—save it somewhere handy, as you will need it when joining your workstation to the domain!).
+<img width="831" height="353" alt="image" src="https://github.com/user-attachments/assets/27362d82-58ba-4435-9083-2df4dba5ba9f" />
+
+10. Send Ctrl+Alt+Del: On the lock screen, click Input > Keyboard > Insert Ctrl-Alt-Del in the top VirtualBox menu bar (or press Right Ctrl + Delete on your keyboard).
+
+11. Sign In: Type your new password and press Enter.
+
+<img width="1019" height="873" alt="image" src="https://github.com/user-attachments/assets/9b800fb3-de13-43d3-ac1c-b4945e093255" />
+
+12. (Optional but super helpful): Once the desktop loads, install VirtualBox Guest Additions so your screen resizes smoothly and you can copy-paste commands:
+	
+	• Click Devices > Insert Guest Additions CD image... in the top VirtualBox menu bar.
+
+<img width="786" height="590" alt="image" src="https://github.com/user-attachments/assets/0011c6f1-843c-4b09-93d9-4ea5ce50b145" />
+<img width="782" height="572" alt="image" src="https://github.com/user-attachments/assets/014f1913-e372-4353-b6fd-8db509445781" />
+<img width="1019" height="870" alt="image" src="https://github.com/user-attachments/assets/f766ea4d-62a5-446d-8923-2ff0c3dfdd3a" />	
+
+• Open File Explorer inside Windows Server, click This PC, open the CD Drive (D:) VirtualBox Guest Additions, double-click VBoxWindowsAdditions.exe, click Next > Next > Install, and reboot when prompted.
+
+
