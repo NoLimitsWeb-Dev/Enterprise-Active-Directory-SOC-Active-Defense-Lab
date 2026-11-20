@@ -546,7 +546,14 @@ Before we spin up our Windows 10 Workstation, lets create a regular employee acc
 
 2. Expand corp.local, right-click Users > New > User.
 
-3. Enter First name: John, Last name: Doe, User logon name: john.doe, click Next.
+<img width="1263" height="825" alt="image" src="https://github.com/user-attachments/assets/0d020d9b-4dc2-4580-8729-4315e263acfe" />
+
+3. Enter First name: Max, Last name: Lee, User logon name: max.lee, click Next.
+
+<img width="435" height="380" alt="image" src="https://github.com/user-attachments/assets/7fb036ad-b42f-415d-95bb-174d8c2f376a" />
 
 4. Set a password (e.g., User@2026!), uncheck User must change password at next logon, check Password never expires, and click Next > Finish.
+
+<img width="431" height="372" alt="image" src="https://github.com/user-attachments/assets/12b08aa2-a680-4939-8f23-461ac363e139" />
+<img width="436" height="379" alt="image" src="https://github.com/user-attachments/assets/2bde1dfd-ad27-40f9-94be-d6dd536527bf" />
 
