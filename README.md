@@ -441,13 +441,54 @@ Now lets go back to my main VirtualBox Manager window and create your Domain Con
 
 1. Open Server Manager (it usually opens automatically, or click the Start button and click Server Manager).
 
+<img width="1666" height="975" alt="image" src="https://github.com/user-attachments/assets/ea3b7b03-0e65-4b60-a5b5-be7264b55ea2" />
+
 2. Click Add roles and features in the middle of the dashboard (or click Manage at the top right > Add Roles and Features).
 
 3. Click Next three times (skipping Before you begin, Installation Type, and Server Selection—verify your server shows 192.168.1.10 on the Server Selection screen).
 
+<img width="784" height="558" alt="image" src="https://github.com/user-attachments/assets/475291be-8072-4132-8163-eb092efd57cd" />
+<img width="781" height="556" alt="image" src="https://github.com/user-attachments/assets/34b82168-6536-4538-a00c-8d6d501bf3f3" />
+<img width="781" height="561" alt="image" src="https://github.com/user-attachments/assets/d36ebd8a-95a3-46bc-84c1-9653c17715e7" />
+
 4. On the Server Roles screen, check the box next to Active Directory Domain Services.
 
-5. A popup will ask to add required management tools—click Add Features, then click Next.
+5. Click Add Features > click Next > > Next > > Next > > Install..
 
-6. Click Next on Features, click Next on AD DS, and click Install.
+<img width="788" height="559" alt="image" src="https://github.com/user-attachments/assets/a227cabd-9082-417b-94f9-c7479613ad98" />
+
+---
+
+<img width="781" height="562" alt="image" src="https://github.com/user-attachments/assets/e09572bd-34fe-44d8-b635-156ac332e58a" />
+
+Click the blue text **Promote this server to a domain controller** right in the middle of the white box (directly under Active Directory Domain Services and Additional steps are required to make this machine a domain controller).
+
+1. Deployment Configuration: Select Add a new forest, type corp.local in the Root domain name field, and click Next.
+
+<img width="758" height="561" alt="image" src="https://github.com/user-attachments/assets/5748be13-e3f6-4f45-978a-00b303bb2d1e" />
+
+2. Domain Controller Options: Enter a DSRM password (you can reuse your Administrator password) and click Next.
+
+<img width="759" height="567" alt="image" src="https://github.com/user-attachments/assets/f6a5b335-358f-4af4-a4a7-c8cad5cbe25d" />
+
+3. DNS & NetBIOS Options: Click Next on DNS Options, wait for CORP to populate on Additional Options, and click Next.
+
+<img width="759" height="559" alt="image" src="https://github.com/user-attachments/assets/b2c0463d-ce6d-49e6-be10-6907c8ced314" />
+
+4. Paths: Leave the default database/log folders as they are and click Next >.
+
+<img width="757" height="555" alt="image" src="https://github.com/user-attachments/assets/337574bf-ab55-40c9-a051-956f2501884f" />
+
+5. Review Options: Click Next >.
+
+<img width="756" height="562" alt="image" src="https://github.com/user-attachments/assets/f213ed29-9000-4909-a1d4-97e787387162" />
+
+6. Prerequisites Check: Wait a few seconds for the check to complete—once you see the green checkmark "All prerequisite checks passed successfully", click Install (you can safely ignore any yellow warning triangles).
+
+<img width="755" height="557" alt="image" src="https://github.com/user-attachments/assets/76f78095-5133-4b29-bcc3-122a5b1edda7" />
+
+7. Automatic Reboot: The server will configure Active Directory and restart automatically. Once it finishes rebooting, log in as CORP\Administrator!
+
+<img width="768" height="564" alt="image" src="https://github.com/user-attachments/assets/af6d83f7-f006-4b23-a979-6163181e1ac5" />
+
 
