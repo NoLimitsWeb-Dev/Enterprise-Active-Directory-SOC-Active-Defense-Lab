@@ -492,3 +492,61 @@ Click the blue text **Promote this server to a domain controller** right in the 
 <img width="768" height="564" alt="image" src="https://github.com/user-attachments/assets/af6d83f7-f006-4b23-a979-6163181e1ac5" />
 
 
+### Quick 15-Second DNS Check
+
+1. Double-click Forward Lookup Zones right in the middle pane (or click the small > arrow next to WIN-HLFTB63T3VI on the left, then expand Forward Lookup Zones).
+
+2. Confirm you see corp.local and _msdcs.corp.local.
+
+3. (Optional Best Practice): Double-click Forwarders in that same list, click Edit..., and add 192.168.1.1 (your pfSense firewall) or 8.8.8.8. That ensures any domain-joined Windows machines can resolve external websites cleanly through your Active Directory DNS server!
+
+4. Close DNS Manager (X at top right).
+
+<img width="753" height="522" alt="Screenshot 2026-11-20 143834" src="https://github.com/user-attachments/assets/597beb45-f5d2-46a2-93c8-b9289c853a17" />
+
+### NOTE:
+
+I had a configuration error earlier, when configuring the DNS, because of that minor DNS timeout warning we spotted during Domain Controller promotion, the DNS Server service finished installing after promotion, so the corp.local Active Directory-integrated DNS zone wasn't created yet.
+
+Without that corp.local DNS zone, our Windows 10 Workstation won't be able to find the Domain Controller when joining the domain. We can fix this automatically in 15 seconds using two commands!
+
+### How to Automatically Rebuild Your corp.local DNS Zone
+
+1. Open Command Prompt as Administrator:
+	
+	• Click the Start button (or press the Windows key), type cmd, right-click Command Prompt, and click Run as administrator.
+
+2. Run These Two Commands in Order:
+	
+	• First, create the Active Directory-integrated corp.local zone (and _msdcs.corp.local):cmd
+
+```dnscmd /ZoneAdd corp.local /DsPrimary```
+
+
+• Second, tell Active Directory's Netlogon and DNS services to automatically register all domain controller SRV and A records into that new zone:cmd
+
+```
+nltest /dsregdns
+ipconfig /registerdns
+```
+
+<img width="972" height="514" alt="Screenshot 2026-11-20 144943" src="https://github.com/user-attachments/assets/cd8950fb-6fb8-49dd-98c0-f1bc3a6513ac" />
+
+3. Verify in DNS Manager:
+	• Switch back to your DNS Manager window, right-click Forward Lookup Zones on the left, and click Refresh (or press F5).
+	• Expand Forward Lookup Zones—you will now see corp.local with _ldap, _kerberos, and your Domain Controller's IP (192.168.1.10) populated inside!
+
+<img width="752" height="525" alt="Screenshot 2026-11-20 145700" src="https://github.com/user-attachments/assets/1b394650-9cca-4994-a833-0a2eaeb80710" />
+
+### Quick Wrap-Up of Phase 2: Create a Regular Domain User
+
+Before we spin up our Windows 10 Workstation, lets create a regular employee account (max.lee) so you can test realistic user logins and attacks later:
+
+1. Click Server Manager, and click Tools (top right) > Active Directory Users and Computers.
+
+2. Expand corp.local, right-click Users > New > User.
+
+3. Enter First name: John, Last name: Doe, User logon name: john.doe, click Next.
+
+4. Set a password (e.g., User@2026!), uncheck User must change password at next logon, check Password never expires, and click Next > Finish.
+
