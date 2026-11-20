@@ -557,3 +557,25 @@ Before we spin up our Windows 10 Workstation, lets create a regular employee acc
 <img width="431" height="372" alt="image" src="https://github.com/user-attachments/assets/12b08aa2-a680-4939-8f23-461ac363e139" />
 <img width="436" height="379" alt="image" src="https://github.com/user-attachments/assets/2bde1dfd-ad27-40f9-94be-d6dd536527bf" />
 
+---
+
+## Phase 3: 
+---
+
+### Create & Install Your Windows 10 Workstation (Win10-Client)
+
+Now open your main VirtualBox Manager window (leaving pfSense and AD-DC running in the background) to build your employee workstation:
+
+1. Click New:
+	• Name: Win10-Client
+	• ISO Image: Select your Windows.iso (4.78 GB) from your SOC_Lab_ISOs folder.
+	• Important: Uncheck Proceed with Unattended Installation so Windows lets you click "Domain join instead" during setup (skipping Microsoft Account prompts).
+2. Hardware & Storage:
+	• Base Memory: 4096 MB (4 GB) | Processors: 2 CPUs | Hard Disk: 40.00 GB > click Finish.
+3. Configure Settings Before Starting:
+	• Select Win10-Client > Settings:
+	• Display: Set Video Memory to 128 MB (keep 3D Acceleration unchecked).
+	• Storage: Click Win10-Client.vdi and check Solid-state Drive.
+	• Network: Set Adapter 1 (Attached to:) to Internal Network -> SOC_LAN.
+	• Click OK, then click Start to begin installing Windows 10!
+Did you create john.doe in Active Directory, and are you ready 
