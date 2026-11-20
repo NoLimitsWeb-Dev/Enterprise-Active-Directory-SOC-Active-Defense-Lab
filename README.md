@@ -94,7 +94,83 @@ Now we are ready to start building inside VirtualBox:
 <img width="609" height="492" alt="image" src="https://github.com/user-attachments/assets/898dc645-ad0c-4dbc-9804-ab98026d8281" />
 <img width="947" height="934" alt="image" src="https://github.com/user-attachments/assets/3d4bd60f-153c-49f3-acaf-d4beabf4ad1a" />
 
+---
+
 2. Double-click Oracle_VirtualBox_Extension_Pack-7.2... (the VBOX-EXTPACK File, NOT the zip folder) and click Install > I Agree.
 
 <img width="954" height="901" alt="image" src="https://github.com/user-attachments/assets/bec0b032-a916-4c66-9b13-3d505c6c6890" />
 <img width="957" height="834" alt="image" src="https://github.com/user-attachments/assets/c27cdb37-e7c4-46ce-91de-0abc17d70805" />
+
+---
+
+### Step 2: Create the pfSense Firewall Virtual Machine
+
+### Open Oracle VirtualBox and set up your firewall first:
+
+1. Click New (blue starburst icon):
+
+<img width="950" height="926" alt="image" src="https://github.com/user-attachments/assets/f9dfba1d-8565-4bac-b996-26969efa99b6" />
+
+	• Name: pfSense
+	
+	• ISO Image: Click the dropdown > Other... > open the netgate-installer-v1.2-RELEASE-amd6... File folder > select the .iso file inside.
+
+<img width="1008" height="955" alt="image" src="https://github.com/user-attachments/assets/2818d898-1c28-424e-a027-9d23155349f0" />
+
+	• Check Skip Unattended Installation (if visible) and click Next.
+
+2. Hardware:
+	
+	• Base Memory: 2048 MB (2 GB)
+	
+	• Processors: 1 CPU (or 2)
+	
+	• Click Next.
+
+<img width="1018" height="512" alt="image" src="https://github.com/user-attachments/assets/ab659ad4-5b72-484b-9a00-2c32d1b02db6" />
+
+3. Hard Disk:
+	
+	• Keep Create a Virtual Hard Disk Now selected, set size to 20.00 GB, click Next, then Finish.
+
+<img width="1000" height="509" alt="image" src="https://github.com/user-attachments/assets/c30eb338-93cf-43af-83dd-b3fdab906f69" />
+
+4. Open Settings & Configure Both Network Adapters:
+	
+* Make sure pfSense is selected on the left, then click the yellow Settings gear icon at the top.
+* (Quick OS Type fix): In General > Basic.
+* Click the OS dropdown (currently showing Other) and select BSD.
+• Click the OS Version dropdown (currently showing Other/Unknown) and select FreeBSD (64-bit).
+
+<img width="962" height="632" alt="image" src="https://github.com/user-attachments/assets/3e2412a6-779c-4ce4-8df5-bfde19754695" />
+
+* Configure Your 2 Network Adapters: 
+
+	• Look at the left sidebar and click Network (the blue monitor icon right below Audio).
+
+	• Adapter 1 (WAN): Keep Enable Network Adapter checked and set Attached to: to NAT.
+
+<img width="969" height="648" alt="image" src="https://github.com/user-attachments/assets/c3b382aa-f7f3-4dea-91d8-e9e64d2c228a" />
+
+
+Switch to Expert Mode to Add Adapter 2
+
+1. Look at the very top-left corner of this window (right next to the purple Basic tab) and click Expert.
+
+2. Now you will see Adapter 1, Adapter 2, Adapter 3, Adapter 4 tabs under Network:
+	
+	• Leave Adapter 1 set to NAT.
+	
+	• Click the Adapter 2 tab, check Enable Network Adapter, set Attached to: to Intel PRO/1000 MT Desktop, and type SOC_LAN into the Name box.
+
+<img width="964" height="652" alt="image" src="https://github.com/user-attachments/assets/9e607728-6fce-426b-a069-256fb2671fbc" />
+
+### Clear the Display Warning
+
+• Click Display in the left sidebar (right below System).
+
+• On the Screen tab, change the Graphics Controller dropdown to VMSVGA.
+
+• Notice that the yellow "Invalid settings detected" warning at the bottom will immediately disappear.
+
+<img width="963" height="644" alt="image" src="https://github.com/user-attachments/assets/00a693ce-b8d9-428c-91c0-72b8555a6ac4" />
