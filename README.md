@@ -570,12 +570,52 @@ Now open your main VirtualBox Manager window (leaving pfSense and AD-DC running 
 	• Name: Win10-Client
 	• ISO Image: Select your Windows.iso (4.78 GB) from your SOC_Lab_ISOs folder.
 	• Important: Uncheck Proceed with Unattended Installation so Windows lets you click "Domain join instead" during setup (skipping Microsoft Account prompts).
+
+<img width="1210" height="887" alt="image" src="https://github.com/user-attachments/assets/6c6906de-8c59-40c3-9a33-b52f77718436" />
+
 2. Hardware & Storage:
 	• Base Memory: 4096 MB (4 GB) | Processors: 2 CPUs | Hard Disk: 40.00 GB > click Finish.
+
+<img width="1196" height="683" alt="image" src="https://github.com/user-attachments/assets/fcbf1e8c-70cf-47c9-887e-39f124c8ddcb" /><img width="1200" height="678" alt="image" src="https://github.com/user-attachments/assets/1dfe89bc-2503-4096-83a3-ef98c161bc64" />
+
+<img width="955" height="937" alt="image" src="https://github.com/user-attachments/assets/87842998-d558-46d0-b265-ed5e557a344c" />
+
 3. Configure Settings Before Starting:
 	• Select Win10-Client > Settings:
 	• Display: Set Video Memory to 128 MB (keep 3D Acceleration unchecked).
+<img width="958" height="636" alt="image" src="https://github.com/user-attachments/assets/903607e8-0b36-4885-b814-55e60333a063" />
+
 	• Storage: Click Win10-Client.vdi and check Solid-state Drive.
+<img width="969" height="640" alt="image" src="https://github.com/user-attachments/assets/2b23c43e-54be-4d2e-9264-cba81323fe6c" />
+
 	• Network: Set Adapter 1 (Attached to:) to Internal Network -> SOC_LAN.
+<img width="959" height="640" alt="image" src="https://github.com/user-attachments/assets/184fcf28-0ba9-47a1-a5f8-f1319113cf56" />
+
 	• Click OK, then click Start to begin installing Windows 10!
-Did you create john.doe in Active Directory, and are you ready 
+
+
+### Quick Guide Through Windows 10 Setup
+
+1. Boot from DVD: Press any key quickly if "Press any key to boot from CD or DVD..." appears.
+
+<img width="1021" height="863" alt="image" src="https://github.com/user-attachments/assets/6f7c7537-7cbb-45fd-a053-aea3fe025371" />
+2. Start Setup: Click Next > Install now > click "I don't have a product key" at the bottom if prompted.
+
+<img width="1022" height="873" alt="image" src="https://github.com/user-attachments/assets/8e657b06-29d7-4f70-91ae-84792a27a644" />
+<img width="1015" height="872" alt="image" src="https://github.com/user-attachments/assets/6ca55fcc-ff63-467b-b57a-8e68cc11afb4" />
+
+3. Select OS Edition: Pick Windows 10 Pro (or Windows 10 Enterprise—do not pick Home, since Home cannot join an Active Directory domain!) and click Next.
+
+<img width="1023" height="875" alt="image" src="https://github.com/user-attachments/assets/8453ada8-615e-49fc-bc70-315275a64aa0" />
+
+4. Install: Accept the license terms, click Custom: Install Windows only (advanced), select your 40 GB drive, and click Next.
+
+<img width="635" height="473" alt="image" src="https://github.com/user-attachments/assets/8dff4857-3262-4a20-9801-9453dab5b4b5" /><img width="632" height="478" alt="image" src="https://github.com/user-attachments/assets/eea70456-ff0d-40bf-bc24-ccd235d34f40" /><img width="644" height="486" alt="image" src="https://github.com/user-attachments/assets/3fad6a47-5088-4208-a586-c46679513523" />
+
+<img width="641" height="476" alt="image" src="https://github.com/user-attachments/assets/c8c44d46-2478-4cf5-a053-e46419556b2a" />
+
+5. Account Setup (After Reboot):
+	• Choose Set up for an organization (if asked), then look at the bottom-left corner and click Domain join instead.
+	• Create a local admin account (e.g., localadmin with a password) to finish getting to the desktop!
+
+
