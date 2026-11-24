@@ -659,3 +659,48 @@ Now open your main VirtualBox Manager window (leaving pfSense and AD-DC running 
 
 Before installing security telemetry, make sure Win10-Client is officially joined to your corp.local domain so Active Directory authentication events and endpoint logs tie together cleanly.
 
+### Finish Joining Win10-Client to corp.local 
+
+1. Set DNS on Win10-Client:
+	
+	• Open Run and type: ncpa.cpl > right-click Ethernet > Properties > IPv4 > set Preferred DNS server to 192.168.1.10 > click OK > OK.
+
+<img width="1019" height="867" alt="image" src="https://github.com/user-attachments/assets/07695251-15fa-49fd-a165-ada72382d850" />
+
+2. Join Domain:
+
+	• Open Run and type: sysdm.cpl and Enter <img width="417" height="470" alt="image" src="https://github.com/user-attachments/assets/a0b90d94-a1fb-405e-bdf3-9aac4ac2f99e" />
+> click Change... > rename computer to WIN10-CLIENT, select Domain, enter corp.local, and authenticate with Administrator and your AD-DC password.
+
+<img width="326" height="424" alt="image" src="https://github.com/user-attachments/assets/5387a167-01f9-4735-84a4-e051710ce7f6" />
+
+• Restart Win10-Client when prompted, then sign in as CORP\Administrator to confirm domain login works.
+
+<img width="1020" height="872" alt="image" src="https://github.com/user-attachments/assets/b5f3a491-8877-4607-915e-28d77d179142" />
+<img width="272" height="151" alt="image" src="https://github.com/user-attachments/assets/ea4f3ca0-8202-4aca-a47e-e233eb6976dc" />
+
+• Password: Your AD-DC Windows Server Administrator password
+• Click OK.
+
+<img width="344" height="181" alt="image" src="https://github.com/user-attachments/assets/16418e83-8213-4cbe-9755-a1fd89df1a0e" />
+* Click OK on the "You must restart your computer to apply these changes" notice, click Close on System Properties, and click Restart Now.
+
+3. Log In as a Domain User (max.lee):
+	• Once WIN10-CLIENT reboots, click Other user at the bottom-left corner of the login screen.
+	• Sign in as CORP\john.doe (or CORP\Administrator) using the password you set earlier!
+
+<img width="1020" height="867" alt="image" src="https://github.com/user-attachments/assets/6c551657-99a8-4147-9880-36317bb3db51" />
+
+4. Enable Windows Firewall on AD-DC:
+	
+	• Switch to AD-DC (Windows Server), open PowerShell as Administrator, and run:powershell
+```
+Set-NetFirewallProfile -Profile Domain,Public,Private -Enabled True
+```
+<img width="980" height="261" alt="image" src="https://github.com/user-attachments/assets/da6451c9-7796-44cf-9624-0186ab43a05d" />
+
+5. Verify WIN10-CLIENT Appears in Active Directory:
+	• In Server Manager > Tools > Active Directory Users and Computers, click Computers under corp.local—you will see WIN10-CLIENT listed cleanly.
+
+<img width="747" height="529" alt="image" src="https://github.com/user-attachments/assets/38d3d716-9ace-423a-95cf-45b30f87f4b2" />
+
