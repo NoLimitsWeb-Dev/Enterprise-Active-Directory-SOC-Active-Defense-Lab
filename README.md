@@ -615,7 +615,47 @@ Now open your main VirtualBox Manager window (leaving pfSense and AD-DC running 
 <img width="641" height="476" alt="image" src="https://github.com/user-attachments/assets/c8c44d46-2478-4cf5-a053-e46419556b2a" />
 
 5. Account Setup (After Reboot):
-	• Choose Set up for an organization (if asked), then look at the bottom-left corner and click Domain join instead.
-	• Create a local admin account (e.g., localadmin with a password) to finish getting to the desktop!
 
+* Do NOT press any key if "Press any key to boot from CD or DVD..." flashes during startup.
+* Select your Region and Keyboard layout (click Skip on the second keyboard prompt).
+
+<img width="1021" height="870" alt="image" src="https://github.com/user-attachments/assets/7295dc73-2c0f-4664-ba49-6a56ec8e297e" />
+
+* When asked "How would you like to set up?", pick Set up for an organization > look at the bottom-left corner and click Domain join instead.
+
+<img width="1013" height="876" alt="image" src="https://github.com/user-attachments/assets/5e62c10c-456e-461d-a4b9-abcc11c06ac9" />
+
+6. Skip Microsoft Account Sign-In: On the next screen ("Sign in with Microsoft"), look at the bottom-left corner and click Domain join instead.
+
+<img width="1029" height="868" alt="image" src="https://github.com/user-attachments/assets/4ebf9cf5-6818-4e55-8615-970bae96ad6c" />
+
+7. Create Local Admin Account:
+	
+	• Type localadmin as the username and click Next.
+	
+	• Set a simple password (e.g., Admin@2026!) and answer the three quick security questions.
+
+<img width="1021" height="868" alt="image" src="https://github.com/user-attachments/assets/943e1b80-d3ca-41a6-afe1-5e3dd1f30192" />
+
+8. Click Not now (the gray button next to Accept), and Windows 10 will finish preparing your desktop in about 30 seconds!
+
+<img width="1020" height="867" alt="image" src="https://github.com/user-attachments/assets/4a3f65c6-3181-494c-89b0-b423eedd7882" />
+
+9. Click Accept at the bottom right (and click Not now if Cortana pops up right after), and your Windows 10 desktop will load in about 30 seconds!
+
+<img width="1022" height="871" alt="image" src="https://github.com/user-attachments/assets/10d06fca-674a-4b44-9f9d-56d7a7e0be4d" />
+<img width="1022" height="882" alt="image" src="https://github.com/user-attachments/assets/7516dfa7-ed26-49f4-a1fa-078f6f9cb387" />
+
+### Win10-Client is officially on the desktop! 
+
+* Click Maybe later on that Edge popup in the bottom-right corner.
+<img width="1032" height="868" alt="image" src="https://github.com/user-attachments/assets/cb00deba-b6cd-4e02-9d5d-2d55eb66082c" />
+
+---
+
+### Now that all three machines are running, the next phase is joining Win10-Client to corp.local and installing Sysmon + CrowdSec to turn your machines into a monitored SOC lab.
+
+<img width="1907" height="1008" alt="image" src="https://github.com/user-attachments/assets/f2c183b2-c2cd-4c75-8a21-bbd312ad7539" />
+
+Before installing security telemetry, make sure Win10-Client is officially joined to your corp.local domain so Active Directory authentication events and endpoint logs tie together cleanly.
 
