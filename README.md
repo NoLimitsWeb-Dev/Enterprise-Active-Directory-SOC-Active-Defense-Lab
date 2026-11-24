@@ -712,7 +712,9 @@ Phase: Complete Your SOC Telemetry & Active Defense (Sysmon + CrowdSec)
 
 ### Install Sysmon on Both VMs (AD-DC & WIN10-CLIENT) Using the Browser (GUI)
 
-Let's do these exact 3 steps inside AD-DC first, and then repeat the exact same 3 steps inside WIN10-CLIENT:
+Let's do these exact Installation inside AD-DC first, and then repeat the exact same 3 steps inside WIN10-CLIENT:
+
+### Step 1: AD-DC
 
 1. Download Sysmon in the VM's Browser:
 	
@@ -729,9 +731,51 @@ https://sysinternals.com
 
 	• In the VM's browser, go to:
 https://githubusercontent.com
-	
-	• Press Ctrl + S, navigate to C:\Sysmon, make sure the file name is sysmonconfig-export.xml (and Save as type is All Files), and click Save.
+
+<img width="1276" height="823" alt="image" src="https://github.com/user-attachments/assets/c9491377-ad53-499c-97d8-9671230dc9bd" />
+
+• Press Ctrl + S, navigate to C:\Sysmon, make sure the file name is sysmonconfig-export.xml (and Save as type is All Files), and click Save.
+
+<img width="614" height="463" alt="image" src="https://github.com/user-attachments/assets/9c690287-9384-4c1d-b1d6-36d50148a267" />
 
 3. Register & Start the Sysmon Service (One Single Command):
 
-	• Inside the VM, open Command Prompt (or PowerShell) as Administrator and run:
+• Inside the VM, open Command Prompt (or PowerShell) as Administrator and run:
+
+```
+C:\Sysmon\Sysmon64.exe -accepteula -i C:\Sysmon\sysmonconfig-export.xml
+```
+<img width="1267" height="819" alt="image" src="https://github.com/user-attachments/assets/bcb88cb8-7157-4111-a348-184fcce64222" />
+
+* Refresh Services (F5)—you will immediately see Sysmon64 listed as Running!
+
+### Step 2: Download Sysmon & the Ruleset in Microsoft Edge (WIN10-CLIENT)
+
+1. Download Sysmon:
+	
+	• Open Microsoft Edge inside WIN10-CLIENT and navigate to:
+https://sysinternals.com
+
+2. Download the SwiftOnSecurity Ruleset:
+
+	• Open a second tab in Edge and go to:
+https://github.com
+	
+	• Click the green <> Code button > Download ZIP.
+
+<img width="785" height="602" alt="Screenshot 2026-11-24 133105" src="https://github.com/user-attachments/assets/5808e6da-2714-4a52-9c10-c156459c6fab" />
+
+
+3. Run This Single Command to Install & Start Sysmon on WIN10-CLIENT
+
+* Click the Search bar at the bottom left, type cmd, right-click Command Prompt, and click Run as administrator (enter CORP\Administrator and your Domain Admin password when prompted).
+
+* Paste and run:
+
+```
+C:\Sysmon\Sysmon64.exe -accepteula -i C:\Sysmon\sysmonconfig-export.xml
+```
+
+* Confirm you see Configuration file validated. and Sysmon64 started.!
+
+<img width="1025" height="873" alt="Screenshot 2026-11-24 133454" src="https://github.com/user-attachments/assets/f0cf5ac9-7f4e-4332-8b60-7f3dd6e61022" />
