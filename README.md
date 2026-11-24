@@ -704,3 +704,17 @@ Set-NetFirewallProfile -Profile Domain,Public,Private -Enabled True
 
 <img width="747" height="529" alt="image" src="https://github.com/user-attachments/assets/38d3d716-9ace-423a-95cf-45b30f87f4b2" />
 
+---
+
+Phase: Complete Your SOC Telemetry & Active Defense (Sysmon + CrowdSec)
+
+---
+
+You already installed Sysmon on AD-DC. Here are the remaining steps to bring your SOC lab to full operational readiness:
+
+1. Install Sysmon on WIN10-CLIENT (Endpoint Visibility)
+
+So you can see process creations, PowerShell scripts, and network connections on your employee workstation too:
+1. On WIN10-CLIENT, open PowerShell as Administrator (when prompted by UAC for admin credentials, enter CORP\Administrator and your Domain Admin password).
+2. Download Sysmon and the SwiftOnSecurity config into C:\Sysmon and install:
+
