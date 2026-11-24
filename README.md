@@ -710,11 +710,28 @@ Phase: Complete Your SOC Telemetry & Active Defense (Sysmon + CrowdSec)
 
 ---
 
-You already installed Sysmon on AD-DC. Here are the remaining steps to bring your SOC lab to full operational readiness:
+### Install Sysmon on Both VMs (AD-DC & WIN10-CLIENT) Using the Browser (GUI)
 
-1. Install Sysmon on WIN10-CLIENT (Endpoint Visibility)
+Let's do these exact 3 steps inside AD-DC first, and then repeat the exact same 3 steps inside WIN10-CLIENT:
 
-So you can see process creations, PowerShell scripts, and network connections on your employee workstation too:
-1. On WIN10-CLIENT, open PowerShell as Administrator (when prompted by UAC for admin credentials, enter CORP\Administrator and your Domain Admin password).
-2. Download Sysmon and the SwiftOnSecurity config into C:\Sysmon and install:
+1. Download Sysmon in the VM's Browser:
+	
+	• Inside the VM, open Microsoft Edge (or Internet Explorer) and go to:
+https://sysinternals.com
 
+<img width="1901" height="857" alt="Screenshot 2026-11-24 123142" src="https://github.com/user-attachments/assets/f4b105b3-04d8-429c-a6ef-2ed0d3f3bab7" />
+
+• Open Downloads, right-click Sysmon.zip > Extract All..., change the destination path to C:\Sysmon, and click Extract.
+
+<img width="817" height="618" alt="Screenshot 2026-11-24 123912" src="https://github.com/user-attachments/assets/00f9bcd5-222e-46ea-9fb0-db5f85f78ad4" />
+
+2. Download the SwiftOnSecurity Ruleset:
+
+	• In the VM's browser, go to:
+https://githubusercontent.com
+	
+	• Press Ctrl + S, navigate to C:\Sysmon, make sure the file name is sysmonconfig-export.xml (and Save as type is All Files), and click Save.
+
+3. Register & Start the Sysmon Service (One Single Command):
+
+	• Inside the VM, open Command Prompt (or PowerShell) as Administrator and run:
