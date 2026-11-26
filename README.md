@@ -61,17 +61,6 @@ Before opening VirtualBox, create a new folder on your computer named SOC_Lab_IS
 
 ---
 
-## Phase 1:
----
-
-### Install VirtualBox
-
-1. Run the VirtualBox installer you downloaded and click Next through the default options until it finishes.
-
-2. Open VirtualBox, go to File > Tools > Extension Pack Manager (or double-click the Extension Pack file you downloaded), and install it.
-
----
-
 ### Note: Every single file we need is now downloaded and ready:
 
 * Windows Disc Image File (~4.78 GB) is right at the top alongside,
@@ -87,6 +76,16 @@ Now we are ready to start building inside VirtualBox:
 <img width="998" height="695" alt="image" src="https://github.com/user-attachments/assets/c81ec1cc-4397-4710-a187-30c79ddf1df3" />
 
 ---
+---
+
+## Phase 1:
+---
+
+### Install VirtualBox
+
+1. Run the VirtualBox installer you downloaded and click Next through the default options until it finishes.
+
+2. Open VirtualBox, go to File > Tools > Extension Pack Manager (or double-click the Extension Pack file you downloaded), and install it.
 
 ### Step 1: Install VirtualBox & Extension Pack (If not already done)
 
