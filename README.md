@@ -835,15 +835,34 @@ cscli decisions list
 
 <img width="1273" height="391" alt="image" src="https://github.com/user-attachments/assets/1b18d051-fdfd-4eb8-a80d-a750ca189187" />
 
-• Expected Result: Within 10–15 seconds, CrowdSec detects the crowdsecurity/windows-bf scenario and adds an active ban decision blocking 192.168.1.101 in Windows Firewall.
-
-• Confirm the Block: Try running ping 192.168.1.10 from WIN10-CLIENT—it will now time out because AD-DC's Windows Firewall bouncer actively dropped the attacker IP.
-	• Unban Afterward: Run cscli decisions delete --ip 192.168.1.101 on AD-DC to restore normal access when you finish verifying.
- 
 ### Look at your screenshot on AD-DC:
 
 • Alert ID 3 (created_at: 2026-11-30T09:20:26Z): CrowdSec detected the brand-new brute-force burst from Ip:192.168.1.101 (crowdsecurity/windows-bf) right after you lifted the previous ban.
 
 • Decision ID 2402: Issued an active ban (expiration: 3h59m19s), blocking WIN10-CLIENT at the Windows Firewall layer within seconds.
 
+• Confirm the Block: Try running ping 192.168.1.10 from WIN10-CLIENT—it will now time out because AD-DC's Windows Firewall bouncer actively dropped the attacker IP.
+
+<img width="1054" height="207" alt="image" src="https://github.com/user-attachments/assets/d5526ba8-3b32-49f5-afeb-f7a96d740c92" />
+
+• Unban Afterward: Run cscli decisions delete --ip 192.168.1.101 on AD-DC to restore normal access when you finish verifying.
+
+ <img width="993" height="111" alt="image" src="https://github.com/user-attachments/assets/5bf7c6bc-6339-467f-97f3-82d380d38281" />
+
+---
+
+## Here Are Two Great Next Steps for My SOC Lab
+
+1. SOC Analyst Triage (Inspect the Logs Behind the Alert):
+	
+• On AD-DC (Windows Security Log): Open Event Viewer (eventvwr.msc) > Windows Logs > Security and inspect Event ID 4625 (An account failed to log on) to see the source IP (192.168.1.101), target account (Administrator), and failure reason (0xC000006A — bad password).
+	
+<img width="1281" height="808" alt="image" src="https://github.com/user-attachments/assets/cea6b0a2-f0d4-47ca-800e-3cb071eb6a08" />
+
+• On WIN10-CLIENT (Sysmon Operational Log): Open Event Viewer (eventvwr.msc) > Applications and Services Logs > Microsoft > Windows > Sysmon > Operational and inspect Event ID 1 (Process Create showing powershell.exe) and Event ID 3 (Network Connection showing powershell.exe connecting to 192.168.1.10:389 / 445).
+
+<img width="1023" height="873" alt="image" src="https://github.com/user-attachments/assets/7041adee-5ce6-4319-9c32-f04674082102" />
+<img width="1032" height="865" alt="image" src="https://github.com/user-attachments/assets/ae500cba-d812-4b4f-8d9a-8fd04aa48c32" />
+	
+• Restore Access Afterward: Run cscli decisions delete --ip 192.168.1.101 on AD-DC when you're ready to unban your workstation.
 
