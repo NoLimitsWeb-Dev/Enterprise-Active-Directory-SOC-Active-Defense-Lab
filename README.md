@@ -778,3 +778,72 @@ C:\Sysmon\Sysmon64.exe -accepteula -i C:\Sysmon\sysmonconfig-export.xml
 * Confirm you see Configuration file validated. and Sysmon64 started.!
 
 <img width="1025" height="873" alt="Screenshot 2026-11-24 133454" src="https://github.com/user-attachments/assets/f0cf5ac9-7f4e-4332-8b60-7f3dd6e61022" />
+
+<img width="1255" height="808" alt="image" src="https://github.com/user-attachments/assets/bacec4c6-f311-45da-92db-6e0ab8a10ae0" />
+
+---
+
+## Phase 5 — Live Attack Simulation & Auto-Ban Test
+---
+
+Now let's test our SOC detection and automated response pipeline end-to-end by simulating an SMB brute-force attack from WIN10-CLIENT against AD-DC:
+
+1. Launch the Simulated Attack from WIN10-CLIENT:
+	
+	• Inside WIN10-CLIENT, open PowerShell (as john.doe) and run this loop to generate 6 rapid failed login attempts (Event ID 4625) against AD-DC:powershell
+
+```
+Add-Type -AssemblyName System.DirectoryServices.AccountManagement
+$ctx = New-Object System.DirectoryServices.AccountManagement.PrincipalContext("Domain", "192.168.1.10")
+1..10 | ForEach-Object { $ctx.ValidateCredentials("Administrator", "WrongPass$_") }
+
+```
+
+
+### Line-by-Line Breakdown
+
+• Line 1: Add-Type -AssemblyName System.DirectoryServices.AccountManagement
+
+	• Loads Windows' built-in Active Directory account management library into your PowerShell session.
+	
+	• This gives PowerShell direct access to domain authentication functions without needing extra tools or modules.
+
+• Line 2: $ctx = New-Object System.DirectoryServices.AccountManagement.PrincipalContext("Domain", "192.168.1.10")
+
+	• Creates a direct connection object (stored in the variable $ctx) targeting your Active Directory Domain at IP 192.168.1.10 (AD-DC).
+	
+	• Think of this as pointing the login prompt straight at your Domain Controller.
+
+• Line 3: 1..10 | ForEach-Object { $ctx.ValidateCredentials("Administrator", "WrongPass$_") }
+
+	• 1..10 | ForEach-Object { ... }: Repeats the code inside the curly braces 10 times in a rapid loop.
+	
+	• $ctx.ValidateCredentials(...): Asks the Domain Controller to verify a username and password pair (Administrator and WrongPass1, WrongPass2, up to WrongPass10).
+	
+	• Each failed check returns False on your screen and generates a genuine Windows Security Event ID 4625 (Failed Logon) on AD-DC, which overflows CrowdSec's 10-second leaky bucket (capacity: 5) almost instantly.
+
+<img width="1025" height="472" alt="image" src="https://github.com/user-attachments/assets/044ca988-7b8a-4a5e-85d2-d5f8e5e6ed0a" />
+
+2. Verify Detection & Auto-Ban on AD-DC:
+	
+• Switch to AD-DC, open Command Prompt (or PowerShell) as Administrator, and run:cmd
+
+```
+cscli alerts list
+cscli decisions list
+```
+
+<img width="1273" height="391" alt="image" src="https://github.com/user-attachments/assets/1b18d051-fdfd-4eb8-a80d-a750ca189187" />
+
+• Expected Result: Within 10–15 seconds, CrowdSec detects the crowdsecurity/windows-bf scenario and adds an active ban decision blocking 192.168.1.101 in Windows Firewall.
+
+• Confirm the Block: Try running ping 192.168.1.10 from WIN10-CLIENT—it will now time out because AD-DC's Windows Firewall bouncer actively dropped the attacker IP.
+	• Unban Afterward: Run cscli decisions delete --ip 192.168.1.101 on AD-DC to restore normal access when you finish verifying.
+ 
+### Look at your screenshot on AD-DC:
+
+• Alert ID 3 (created_at: 2026-11-30T09:20:26Z): CrowdSec detected the brand-new brute-force burst from Ip:192.168.1.101 (crowdsecurity/windows-bf) right after you lifted the previous ban.
+
+• Decision ID 2402: Issued an active ban (expiration: 3h59m19s), blocking WIN10-CLIENT at the Windows Firewall layer within seconds.
+
+
