@@ -866,3 +866,67 @@ cscli decisions list
 	
 • Restore Access Afterward: Run cscli decisions delete --ip 192.168.1.101 on AD-DC when you're ready to unban your workstation.
 
+---
+---
+
+### Connect CrowdSec to the Free Web Console (Visual SOC Dashboard)
+
+Right now, we view alerts and bans in PowerShell (cscli alerts list). Enrolling AD-DC in the free CrowdSec Console gives us a browser-based SOC dashboard with visual alert timelines, MITRE ATT&CK mapping, and IP reputation analytics without consuming extra RAM on your laptop.
+
+1. Create a Free Account: On your host PC (or inside AD-DC), go to https://crowdsec.net and sign up for a free account.
+
+<img width="1278" height="809" alt="image" src="https://github.com/user-attachments/assets/7184af6e-4477-40d6-b9a7-099ffac58499" />
+<img width="1277" height="941" alt="image" src="https://github.com/user-attachments/assets/90606ea6-d210-40dc-9480-2e1d6ce5575d" />
+
+### Exact Clicks on This Screen
+
+	1. Question 1 (What activity domain do you work in?): Click Personal use (or Education / IT & Services).
+	2. Question 2 (How big is your team?): Scroll down slightly and select Just me (or 1-5).
+	3. Question 3: Select any primary goal (such as Testing / Home lab or Threat intelligence) and click Continue / Submit.
+
+<img width="1269" height="933" alt="image" src="https://github.com/user-attachments/assets/018e31c8-153c-454a-ac27-02e3ec1005e5" />
+
+* Get Your Command: Click Enroll an engine on the left sidebar—a panel will pop up showing your unique cscli console enroll <your-key> command with a Copy button.
+
+<img width="1269" height="932" alt="image" src="https://github.com/user-attachments/assets/11fe6083-78db-4f87-890b-4735d2c52c70" />
+
+1. Open PowerShell as Administrator on AD-DC.
+
+2. Paste and run this exact enrollment command (without sudo):powershell
+
+```cscli console enroll cmx5xu2by000302i3a40zowjp```
+
+<img width="972" height="505" alt="image" src="https://github.com/user-attachments/assets/47fafb76-9fa5-47ac-aa2a-0ea3b477ebd9" />
+
+Accept the Enrollment in Your Browser
+
+* Switch back to the CrowdSec Console tab in Microsoft Edge (https://crowdsec.net).
+* Close the popup (X) and refresh the page (F5).
+* Click Accept on the new Security Engine (WIN-HLFTB63T3VI) prompt that appears at the top of the page.
+
+
+<img width="1265" height="936" alt="image" src="https://github.com/user-attachments/assets/618bb6e8-2cc5-4f17-9c74-ee193a7f292e" />
+
+<img width="1270" height="933" alt="image" src="https://github.com/user-attachments/assets/873231d0-c503-4dad-b087-2d4803e1b099" />
+
+3. Restart the CrowdSec service so it syncs with the web console:powershell
+
+```Restart-Service CrowdSec```
+
+
+<img width="973" height="507" alt="image" src="https://github.com/user-attachments/assets/fb78981e-be7c-4a8f-bb1b-a428a63f1c58" />
+
+4. Approve on the Dashboard:
+
+* Switch back to your browser and refresh the page (F5)—you will see WIN-HLFTB63T3VI show a green Online status along with your attached windows-firewall-bouncer.
+
+<img width="1268" height="934" alt="image" src="https://github.com/user-attachments/assets/29bc0372-79a8-486e-8224-f89b8c6871fd" />
+
+
+### What My Screenshot Confirms
+
+• Engine Online: WIN-HLFTB63T3VI appears under active Engines with the Windows icon and green online status indicator.
+
+• Active Defenses Synced: The card confirms 50 Scenarios loaded (crowdsecurity/windows), 1 Remed. active (cs-windows-firewall-bouncer), and 1 Blocklists subscribed (CrowdSec Community Threat Intelligence).
+
+• Onboarding Progress: Notice Enroll an engine is now checked off (1/4 in the Getting Started checklist).
