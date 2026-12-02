@@ -935,7 +935,9 @@ Accept the Enrollment in Your Browser
 ---
 ---
 
-## Watch a Live Attack Appear on Your Web Dashboard
+# Centralized Detection & Automated Containment (CrowdSec SOAR)
+---
+## 1. Watch a Live Attack Appear on Your Web Dashboard
 ---
 
 Right now **ALERTS 24H** shows 0 because the console only displays alerts generated after enrollment. Let's run one quick brute-force simulation from WIN10-CLIENT so you can watch a live alert and ban appear in Alerts Explorer and Decisions:
@@ -975,3 +977,89 @@ What My Dashboard Screenshot Validates
 • Attacker & Scenario Identification: CrowdSec flagged Source: 192.168.1.101 (WIN10-CLIENT) under crowdsecurity/windows-bf (1 alert over <1m).
 
 • Automated Remediation: The 1 decision badge confirms the active Windows Firewall ban was pushed and synced to the cloud console, automatically checking off Analyze your first alerts (2/4) in your Getting Started checklist.
+
+---
+
+## Steps to Complete Your SOC Lab
+
+1. Inspect the Decision & Restore Access:
+	
+• Click Decisions on the left sidebar (just behind the Getting Started box) to view your active ban rule visually.
+
+<img width="1270" height="935" alt="image" src="https://github.com/user-attachments/assets/426f3905-7eb1-4969-be9e-e1bd5b25461c" />
+
+• Run cscli decisions delete --ip 192.168.1.101 in your AD-DC PowerShell window when you are ready to unban WIN10-CLIENT.
+
+<img width="698" height="71" alt="image" src="https://github.com/user-attachments/assets/03b80a68-2f2e-45f1-86dd-b946e4dff487" />
+
+---
+
+
+
+2. Proceed to Option 2 (MITRE ATT&CK Sysmon Triage) or Option 3 (Portfolio Wrap-Up):
+
+	• Run harmless Encoded PowerShell (T1059.001) and AD Enumeration (T1135) simulations on WIN10-CLIENT to analyze process trees in Sysmon Event Viewer, or lock in final VirtualBox snapshots and document your project.
+
+---
+
+## 2. Endpoint Threat Hunting & Log Forensics with Sysmon 
+
+Let's generate real MITRE ATT&CK telemetry on WIN10-CLIENT and inspect the forensic artifacts in Event Viewer for my GitHub portfolio.
+
+### Ensure WIN10-CLIENT Is Unbanned on AD-DC
+
+1. Switch to your AD-DC Administrator PowerShell window.
+
+2. Run this command to lift the firewall ban from your earlier test so WIN10-CLIENT can query Active Directory cleanly:powershell
+
+```cscli decisions delete --ip 192.168.1.101```
+
+### Run Two MITRE ATT&CK Post-Exploitation Simulations on WIN10-CLIENT
+
+1. Switch to WIN10-CLIENT (logged in as CORP\max.lee) and open PowerShell.
+
+2. Run these two harmless red-team simulation commands one by one:
+
+---
+
+• Simulation A — Obfuscated PowerShell Execution (MITRE ATT&CK T1059.001):powershell
+
+```powershell.exe -EncodedCommand dwBoAG8AYQBtAGkA```
+
+<img width="1021" height="171" alt="image" src="https://github.com/user-attachments/assets/2019d32b-4dc0-4f6d-94d3-59d8a59fce90" />
+
+(This command executed a Base64-encoded PowerShell payload (dwBoAG8AYQBtAGkA, which decodes to whoami), confirming your elevated corp\administrator session while generating a high-signal MITRE ATT&CK T1059.001 event for Sysmon.).
+
+---
+
+• Simulation B — Active Directory Domain Controller Discovery (MITRE ATT&CK T1018):powershell
+
+```nltest /dclist:corp.local```
+
+<img width="1023" height="311" alt="image" src="https://github.com/user-attachments/assets/42f046cc-e0e9-4a80-95f5-3ad56e025161" />
+
+(Simulates an attacker enumerated Primary Domain Controller (WIN-HLFTB63T3VI.corp.local [PDC]), completing both MITRE ATT&CK post-exploitation simulations (T1059.001 and T1018) on Win10-Client!).
+
+---
+
+### 3: Hunt & Capture the Forensic Proof in Sysmon Event Viewer
+
+1. Still on WIN10-CLIENT, click the Search bar at the bottom left, type eventvwr, right-click Event Viewer, and click Run as administrator (authenticate with CORP\Administrator and your Domain Admin password).
+
+<img width="450" height="475" alt="image" src="https://github.com/user-attachments/assets/db35e081-c626-4939-90d1-0d1c93d65311" />
+
+2. In the left sidebar, navigate to:
+Applications and Services Logs > Microsoft > Windows > Sysmon > Operational
+
+3. Look at the top Event ID 1 (Process Create) entries and click each one to inspect the General tab details at the bottom:
+
+• Artifact 1: Shows Image: C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe with CommandLine: powershell.exe -EncodedCommand dwBoAG8AYQBtAGkA and User: CORP\max.lee.
+
+<img width="1018" height="875" alt="image" src="https://github.com/user-attachments/assets/0ba65ffd-53b9-4d64-8d9e-d284678700d5" />
+
+
+• Artifact 2: Shows Image: C:\Windows\System32\nltest.exe with CommandLine: nltest /dclist:corp.local and ParentImage: ...powershell.exe.
+
+<img width="1019" height="864" alt="image" src="https://github.com/user-attachments/assets/2ce04fd5-1e07-40cf-acd2-14ddc7137dbb" />
+
+
