@@ -1,6 +1,44 @@
-# Enterprise-SOC-Home-Lab
+# Enterprise Active Directory SOC & Active Defense Lab
 
-## This project documents the architecture, deployment, and testing of a simulated enterprise Security Operations Center (SOC) home lab. Designed to replicate a small corporate Windows network, this environment demonstrates how to segment network traffic, collect deep endpoint telemetry, and automate threat mitigation against common cyberattacks.
+## This project demonstrates the end-to-end design, deployment, and validation of an enterprise **Security Operations Center (SOC) & Active Defense Lab**. Built inside an isolated VirtualBox network, the environment simulates a corporate Active Directory domain (`corp.local`) protected by network segmentation, host-level kernel telemetry (**Sysmon**), and autonomous threat detection and remediation (**CrowdSec Security Engine + Windows Firewall Bouncer**).
+
+To validate both **automated containment (SOAR)** and **manual threat hunting**, adversarial attack simulations mapped to the **MITRE ATT&CK framework** (`T1110.001`, `T1059.001`, and `T1018`) were executed and investigated across cloud dashboards and raw Windows Event Logs.
+
+---
+
+All virtual machines operate inside an isolated `SOC_LAN` internal network managed by a **pfSense** perimeter gateway.
+
+```
+                       [ Internet / WAN ]
+                               │
+                     ┌─────────┴─────────┐
+                     │      pfSense      │
+                     │   Perimeter GW    │
+                     │    192.168.1.1    │
+                     └─────────┬─────────┘
+                               │  SOC_LAN (192.168.1.0/24)
+            ┌──────────────────┴──────────────────┐
+            │                                     │
+  ┌─────────┴─────────┐                 ┌─────────┴─────────┐
+  │       AD-DC       │                 │   WIN10-CLIENT    │
+  │ WIN-HLFTB63T3VI   │                 │  Workstation VM   │
+  │   192.168.1.10    │                 │   192.168.1.101   │
+  ├───────────────────┤                 ├───────────────────┤
+  │ • Active Directory│                 │ • Domain-Joined   │
+  │ • DNS (corp.local)│                 │   (corp.local)    │
+  │ • Sysmon64        │                 │ • User: john.doe  │
+  │ • CrowdSec Engine │                 │ • Sysmon64        │
+  │ • Firewall Bouncer│                 │                   │
+  └─────────┬─────────┘                 └───────────────────┘
+            │
+            ▼ (Cloud Telemetry & Alert Sync)
+  ┌───────────────────┐
+  │ CrowdSec Console  │
+  │  app.crowdsec.net │
+  └───────────────────┘
+```
+
+---
 
 ## Core Lab Stack:
 
