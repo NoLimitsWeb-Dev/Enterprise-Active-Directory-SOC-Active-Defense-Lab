@@ -869,7 +869,8 @@ cscli decisions list
 ---
 ---
 
-### Connect CrowdSec to the Free Web Console (Visual SOC Dashboard)
+## Connect CrowdSec to the Free Web Console (Visual SOC Dashboard)
+---
 
 Right now, we view alerts and bans in PowerShell (cscli alerts list). Enrolling AD-DC in the free CrowdSec Console gives us a browser-based SOC dashboard with visual alert timelines, MITRE ATT&CK mapping, and IP reputation analytics without consuming extra RAM on your laptop.
 
@@ -930,3 +931,47 @@ Accept the Enrollment in Your Browser
 • Active Defenses Synced: The card confirms 50 Scenarios loaded (crowdsecurity/windows), 1 Remed. active (cs-windows-firewall-bouncer), and 1 Blocklists subscribed (CrowdSec Community Threat Intelligence).
 
 • Onboarding Progress: Notice Enroll an engine is now checked off (1/4 in the Getting Started checklist).
+
+---
+---
+
+## Watch a Live Attack Appear on Your Web Dashboard
+---
+
+Right now **ALERTS 24H** shows 0 because the console only displays alerts generated after enrollment. Let's run one quick brute-force simulation from WIN10-CLIENT so you can watch a live alert and ban appear in Alerts Explorer and Decisions:
+
+1. Ensure 192.168.1.101 Is Unbanned on AD-DC:
+
+In AD-DC's PowerShell window, run:powershell
+
+```cscli decisions delete --ip 192.168.1.101``
+
+
+<img width="979" height="504" alt="image" src="https://github.com/user-attachments/assets/fdd191b3-1e6a-42ec-8dcb-a4761bfba125" />
+
+2. Trigger the Fast .NET Brute-Force Burst on WIN10-CLIENT:
+
+```
+Add-Type -AssemblyName System.DirectoryServices.AccountManagement
+$ctx = New-Object System.DirectoryServices.AccountManagement.PrincipalContext("Domain", "192.168.1.10")
+1..10 | ForEach-Object { $ctx.ValidateCredentials("Administrator", "WrongPass$_") }
+```
+
+<img width="1031" height="288" alt="image" src="https://github.com/user-attachments/assets/905a8291-a525-4643-acd5-98838c0ddf68" />
+
+3. Inspect the Live Alert on Your Web Dashboard:
+
+Switch back to your browser on app.crowdsec.net, refresh (F5), <img width="1261" height="930" alt="image" src="https://github.com/user-attachments/assets/9e04b2a3-9c17-4af9-a96b-307e9bca405a" />
+ and click Alerts Explorer or Decisions on the left sidebar—you will see your live brute-force detection, source IP (192.168.1.101), MITRE ATT&CK tag (T1110), and active Windows Firewall ban!
+
+
+<img width="1278" height="930" alt="image" src="https://github.com/user-attachments/assets/f6b9e11f-0124-4eae-a041-d36a80cd5e3b" />
+
+
+What My Dashboard Screenshot Validates
+
+• Live Alert Ingestion: Alerts Explorer shows 1 live alert from your enrolled Domain Controller (Engine: WIN-HLFTB63T3VI).
+
+• Attacker & Scenario Identification: CrowdSec flagged Source: 192.168.1.101 (WIN10-CLIENT) under crowdsecurity/windows-bf (1 alert over <1m).
+
+• Automated Remediation: The 1 decision badge confirms the active Windows Firewall ban was pushed and synced to the cloud console, automatically checking off Analyze your first alerts (2/4) in your Getting Started checklist.
