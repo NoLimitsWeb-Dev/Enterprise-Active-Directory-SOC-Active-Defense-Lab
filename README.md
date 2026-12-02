@@ -26,7 +26,7 @@ All virtual machines operate inside an isolated `SOC_LAN` internal network manag
   ├───────────────────┤                 ├───────────────────┤
   │ • Active Directory│                 │ • Domain-Joined   │
   │ • DNS (corp.local)│                 │   (corp.local)    │
-  │ • Sysmon64        │                 │ • User: john.doe  │
+  │ • Sysmon64        │                 │ • User: max.lee   │
   │ • CrowdSec Engine │                 │ • Sysmon64        │
   │ • Firewall Bouncer│                 │                   │
   └─────────┬─────────┘                 └───────────────────┘
@@ -37,6 +37,16 @@ All virtual machines operate inside an isolated `SOC_LAN` internal network manag
   │  app.crowdsec.net │
   └───────────────────┘
 ```
+
+---
+
+### Asset Inventory
+
+| Hostname | Role | Operating System | IP Address | Key Services & Security Agents |
+| :--- | :--- | :--- | :--- | :--- |
+| **`pfSense`** | Perimeter Firewall & Router | FreeBSD / pfSense | `192.168.1.1` | DHCP, NAT, `SOC_LAN` Segmentation |
+| **`AD-DC`** (`WIN-HLFTB63T3VI`) | Primary Domain Controller | Windows Server 2022 | `192.168.1.10` | AD DS (`corp.local`), DNS, Sysmon, CrowdSec Engine, Windows Firewall Bouncer |
+| **`WIN10-CLIENT`** | Corporate Endpoint | Windows 10 Enterprise | `192.168.1.101` | Domain-Joined Workstation, Sysmon (`SwiftOnSecurity` ruleset) |
 
 ---
 
