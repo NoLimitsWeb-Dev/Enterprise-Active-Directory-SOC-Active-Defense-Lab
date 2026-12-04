@@ -1,8 +1,6 @@
 # Enterprise Active Directory SOC & Active Defense Lab
 
-## This project demonstrates the end-to-end design, deployment, and validation of an enterprise **Security Operations Center (SOC) & Active Defense Lab**. Built inside an isolated VirtualBox network, the environment simulates a corporate Active Directory domain (`corp.local`) protected by network segmentation, host-level kernel telemetry (**Sysmon**), and autonomous threat detection and remediation (**CrowdSec Security Engine + Windows Firewall Bouncer**).
-
-To validate both **automated containment (SOAR)** and **manual threat hunting**, adversarial attack simulations mapped to the **MITRE ATT&CK framework** (`T1110.001`, `T1059.001`, and `T1018`) were executed and investigated across cloud dashboards and raw Windows Event Logs.
+## This project demonstrates the end-to-end design, deployment, and validation of an enterprise **Security Operations Center (SOC) & Active Defense Lab**. Built inside an isolated VirtualBox network, the environment simulates a corporate Active Directory domain (`corp.local`) protected by network segmentation, host-level kernel telemetry (**Sysmon**), and autonomous threat detection and remediation (**CrowdSec Security Engine + Windows Firewall Bouncer**). To validate both **automated containment (SOAR)** and **manual threat hunting**, adversarial attack simulations mapped to the **MITRE ATT&CK framework** (`T1110.001`, `T1059.001`, and `T1018`) were executed and investigated across cloud dashboards and raw Windows Event Logs.
 
 ---
 
